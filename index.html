@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brain Media — Smart content publishing for creators</title>
+  <meta name="description" content="Brain Media helps creators connect their TikTok and Instagram accounts and publish short videos automatically — with full control over every post." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --surface: #111118;
+      --border: #1e1e2e;
+      --accent: #7c3aed;
+      --accent-light: #a78bfa;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(10,10,15,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-weight: 700; font-size: 1.1rem; color: var(--accent-light); letter-spacing: -0.02em; }
+    .nav-links { display: flex; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+
+    /* HERO */
+    .hero {
+      max-width: 760px; margin: 0 auto;
+      padding: 96px 24px 80px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      color: var(--accent-light);
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 24px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+      background: linear-gradient(135deg, #fff 40%, var(--accent-light));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto 36px;
+    }
+    .cta-row { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .btn-primary {
+      padding: 12px 28px;
+      background: var(--accent);
+      color: #fff;
+      border: none; border-radius: var(--radius);
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: opacity .2s;
+    }
+    .btn-primary:hover { opacity: .85; }
+    .btn-secondary {
+      padding: 12px 28px;
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; text-decoration: none;
+      transition: border-color .2s;
+    }
+    .btn-secondary:hover { border-color: var(--accent-light); }
+
+    /* FEATURES */
+    .features {
+      max-width: 1000px; margin: 0 auto;
+      padding: 64px 24px;
+    }
+    .section-label {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-light);
+      margin-bottom: 12px;
+    }
+    .section-title {
+      text-align: center;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 48px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .card-icon { font-size: 2rem; margin-bottom: 14px; }
+    .card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .card p { font-size: 0.88rem; color: var(--muted); line-height: 1.6; }
+
+    /* HOW IT WORKS */
+    .how {
+      max-width: 760px; margin: 0 auto;
+      padding: 64px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .steps { display: flex; flex-direction: column; gap: 24px; margin-top: 40px; }
+    .step { display: flex; gap: 20px; align-items: flex-start; }
+    .step-num {
+      flex-shrink: 0;
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700; font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .step-body h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 4px; }
+    .step-body p { font-size: 0.87rem; color: var(--muted); }
+
+    /* PLATFORM BADGES */
+    .platforms {
+      max-width: 760px; margin: 0 auto;
+      padding: 48px 24px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .platform-row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 24px; }
+    .platform-badge {
+      display: flex; align-items: center; gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 24px;
+      font-size: 0.95rem; font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 24px;
+      text-align: center;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--accent-light); text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 600px) {
+      .nav-links { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">🧠 Brain Media</span>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how">How it works</a></li>
+    <li><a href="./privacy.html">Privacy</a></li>
+    <li><a href="./terms.html">Terms</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">Content Publishing Platform</div>
+  <h1>Publish short videos<br>with full control</h1>
+  <p>Brain Media connects your TikTok and Instagram accounts and helps you publish short videos at scale — automatically, consistently, and always with your explicit confirmation before anything goes live.</p>
+  <div class="cta-row">
+    <a href="#how" class="btn-primary">See how it works</a>
+    <a href="./privacy.html" class="btn-secondary">Privacy Policy</a>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <p class="section-label">Features</p>
+  <h2 class="section-title">Everything you need to scale your content</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="card-icon">📲</div>
+      <h3>Direct publishing</h3>
+      <p>Publish videos directly to TikTok and Instagram via their official APIs — no workarounds, no third-party scrapers.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">✅</div>
+      <h3>Explicit confirmation</h3>
+      <p>Nothing goes live without your approval. Every post requires a manual confirmation step before it is published.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔒</div>
+      <h3>Privacy by design</h3>
+      <p>We collect only what is strictly necessary to publish on your behalf. No followers, no messages, no analytics beyond publish status.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎙️</div>
+      <h3>AI-generated narration</h3>
+      <p>Convert scripts into natural-sounding voiceovers using high-quality synthetic voices, ready to be paired with your footage.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎬</div>
+      <h3>Automated video assembly</h3>
+      <p>Combine narration, stock footage and animated captions into a finished short video, following each channel's visual template.</p>
+    </div>
+    <div class="card">
+      <div class="card-icon">📊</div>
+      <h3>Pipeline monitoring</h3>
+      <p>Real-time health dashboard for all API integrations — know exactly where your pipeline stands at every step.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <p class="section-label">Process</p>
+  <h2 class="section-title" style="text-align:center">How it works</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <h4>Connect your accounts</h4>
+        <p>Authenticate your TikTok and Instagram accounts via official OAuth flows. Brain Media requests only the scopes needed to publish video content.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <h4>Prepare your content</h4>
+        <p>Write your script, generate narration, and assemble the video. The platform walks you through each step of the production pipeline.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <h4>Review and confirm</h4>
+        <p>Preview your video, choose the caption and privacy level, then give explicit confirmation before anything is sent to the platform.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <h4>Publish via official API</h4>
+        <p>Your video is submitted through TikTok's Content Posting API and Instagram's Graph API — fully compliant with each platform's developer policies.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PLATFORMS -->
+<section class="platforms">
+  <p class="section-label">Integrations</p>
+  <h2 class="section-title">Official API integrations</h2>
+  <div class="platform-row">
+    <div class="platform-badge">
+      <span style="font-size:1.5rem">🎵</span>
+      <span>TikTok Content Posting API</span>
+    </div>
+    <div class="platform-badge">
+      <span style="font-size:1.5rem">📸</span>
+      <span>Instagram Graph API</span>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 Brain Media · São Paulo, Brazil</p>
+  <p style="margin-top:8px;">
+    <a href="./privacy.html">Privacy Policy</a>
+    <a href="./terms.html">Terms of Service</a>
+    <a href="mailto:joaoraimundomeca@gmail.com">Contact</a>
+  </p>
+</footer>
+
+</body>
+</html>
